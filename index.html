@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChaosCanvas-2</title>
+<meta name="description" content="ChaosCanvas-2: a zero-backend, zero-API-key studio for UI/UX stress, polish and accessibility testing. Exact WCAG 2.1 contrast math, colour-vision simulators, layout overlays, pixel diffs and exportable audit reports — all in your browser.">
+<meta name="theme-color" content="#0B0807">
+<meta property="og:title" content="ChaosCanvas-2 — UI stress, polish & accessibility studio">
+<meta property="og:description" content="Pixel-exact WCAG contrast, colour-blindness simulation, clutter heatmaps and before/after diffs. Runs entirely in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chaoscanvas-2.vercel.app/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="pill"><a class="logo" href="#home" aria-label="ChaosCanvas home"><span class="lo"><svg class="mk" viewBox="0 0 22 14" aria-hidden="true"><rect width="5" height="14" fill="currentColor"/><rect x="7" y="4" width="5" height="10" fill="currentColor"/><circle cx="18" cy="10" r="4" fill="#D64315"/></svg>ChaosCanvas</span><span class="lm" id="logoMetal" aria-hidden="true"></span><sup>®</sup></a></div>
+  <div class="pill"><button class="nb" id="menuBtn" aria-label="Open command palette"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><circle cx="4" cy="4" r="2.2" fill="currentColor"/><rect x="1" y="8" width="12" height="4" rx="2" fill="currentColor"/></svg><span class="t">Menu</span><span class="kbd">⌘K</span></button><nav class="vtabs" aria-label="Views"><a class="nb vtab" href="#home" data-view="home">Overview</a><a class="nb vtab" href="#studio" data-view="studio">Studio</a></nav></div>
+</header>
+<div class="dock" id="dock"><button id="dockDemo"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12.5 12.5l4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="8" r="2" fill="#D64315"/></svg><span><small>Runs in your browser</small>Demo audit</span></button></div>
+
+<div id="vHome">
+<section class="scrolly" id="top" style="height:480vh">
+  <div class="pin sq" id="heroPin">
+    <svg class="rings" aria-hidden="true" id="heroRings"><circle id="hrc" fill="none" stroke="#B4532A" stroke-width="1.3"/><g fill="none" stroke="#FFE9DD" opacity=".11" id="hrg"></g></svg>
+    <div id="heroMR" aria-hidden="true"></div>
+    <div class="co l on" id="c1"><span class="wire"></span><span class="end"></span><span class="tab"></span><span class="n">01</span>
+      <p>/A studio that stress-tests your UI before your users do.</p>
+      <div class="xt" data-text="This screen's body copy measures 2.52:1 against white — below the 4.5:1 WCAG AA minimum. Based on the exact pixels, the nearest passing shade is #757575.&#10;&#10;Calculated with getImageData(), not estimated. Zero hallucinated hex codes."></div>
+    </div>
+    <div class="co r" id="c2"><span class="wire"></span><span class="end"></span><span class="tab"></span><span class="n">02</span>
+      <p>We analyze real pixels — contrast, colour balance, clutter and thumb reach.</p>
+      <div class="xt" data-text="Your clutter score maps Sobel edge density across the screen. Peaks mark the rows that need more breathing room."></div>
+      <a class="more" href="#studio">Show more→</a>
+    </div>
+    <div class="big" id="big"><div class="lensO"><canvas id="bigC" width="640" height="640" aria-hidden="true"></canvas></div></div>
+    <div class="phw" id="phw" aria-label="Phone showing ChaosCanvas audit screens"><div class="phone"><div class="scrn">
+      <div class="sv sv1" id="sv1">
+        <div class="sb"><span>9:41</span><span class="isl"></span><i>▂▄▆ ◠ ▭</i></div>
+        <div class="ph"><div><small>Audit</small><h3>Contrast check</h3></div><span class="ic"><svg viewBox="0 0 22 14"><rect width="5" height="14" fill="#F3ECE6"/><rect x="7" y="4" width="5" height="10" fill="#F3ECE6"/><circle cx="18" cy="10" r="4" fill="#D64315"/></svg></span></div>
+        <div class="card"><div class="hd"><span>Assessment</span><span>••</span></div>
+          <div class="plens"><div class="lensO"><canvas id="phC" width="320" height="320" aria-hidden="true"></canvas></div></div>
+          <div class="bigN">2.52<small>:1 · fails AA</small></div>
+          <div class="hl">Highlights<span>Body text #A3A3A3 on #FFFFFF. Nearest passing shade #757575.</span></div></div>
+        <div class="tb"><i class="a"></i><i></i><i></i><i></i><b>+</b></div>
+      </div>
+      <div class="sv sv2" id="sv2">
+        <div class="sb"><span>9:41</span><span class="isl"></span><i>▂▄▆ ◠ ▭</i></div>
+        <div class="ph"><div><small>Metrics</small><h3>Layout</h3></div><span class="ic"><svg viewBox="0 0 22 14"><rect width="5" height="14" fill="#F3ECE6"/><rect x="7" y="4" width="5" height="10" fill="#F3ECE6"/><circle cx="18" cy="10" r="4" fill="#D64315"/></svg></span></div>
+        <div class="card"><div class="hd"><span>Clutter density</span><span>••</span></div>
+          <div class="per"><span class="a">16px</span><span>32px</span><span>64px</span><span>Rows</span><span>Cols</span></div>
+          <div class="chart"><svg id="chartSvg" viewBox="0 0 200 170" preserveAspectRatio="none" aria-label="Edge density by row of the demo screenshot"></svg></div>
+          <div class="hl">Highlights<span>Stats strip and chart rows are the densest — add spacing there.</span></div></div>
+        <div class="tb"><i></i><i class="a"></i><i></i><i></i><b>+</b></div>
+      </div>
+    </div></div></div>
+    <h1 class="word" id="word" aria-label="ChaosCanvas"></h1>
+    <div class="bowl" id="bowl"></div>
+  </div>
+</section>
+
+<section class="scrolly eng" id="engine" style="height:420vh">
+  <div class="pin sq">
+    <svg class="rings" aria-hidden="true" id="engRings"><g id="erc" fill="none" stroke="#B4532A" stroke-width="1.4"></g><g id="erl" stroke="#B4532A" stroke-width="1.3"></g></svg>
+    <h2 class="eh">Real pixels, transformed live.</h2>
+    <div class="sph" id="sph">
+      <div class="glass"></div><div class="disc"></div><div class="stem"></div>
+      <div class="subj"><img id="si0" alt="Demo dashboard, normal vision"><img id="si1" alt="Demo dashboard re-rendered for protanopia" style="opacity:0"><img id="si2" alt="Before and after pixel diff with changes in magenta" style="opacity:0"></div>
+      <div class="bub"><svg id="bi0" viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="1.4"><path d="M14.5 4.5l5 5M17 2.5l4.5 4.5-3 3-4.5-4.5zM14 8l-9 9-1.5 3.5L7 19l9-9"/></svg><svg id="bi1" viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="1.4" style="opacity:0"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg id="bi2" viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="1.4" style="opacity:0"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 3v18M8 9h1M8 12h2M15 9h2M15 14h1"/></svg></div>
+    </div>
+    <div class="ec" id="e0"><span class="ic"><svg width="10" height="10"><circle cx="5" cy="5" r="5" fill="#131315"/></svg></span><h3>Exact Contrast Math:</h3><p>Sample any two pixels with getImageData(), compute WCAG 2.1 relative luminance, and get AA/AAA verdicts with the nearest passing HEX.</p></div>
+    <div class="ec" id="e1"><span class="ic"><svg width="12" height="12"><g fill="#131315"><rect width="5" height="5"/><rect x="7" width="5" height="5"/><rect y="7" width="5" height="5"/><rect x="7" y="7" width="5" height="5"/></g></svg></span><h3>Live Vision Simulators:</h3><p>Re-render the real screenshot through protanopia, deuteranopia, tritanopia and achromatopsia matrices, low-vision blur and sunlight glare.</p></div>
+    <div class="ec" id="e2"><span class="ic"><svg width="12" height="12"><g fill="#131315"><rect width="3" height="3"/><rect x="9" width="3" height="3"/><rect x="4.5" y="4.5" width="3" height="3"/><rect y="9" width="3" height="3"/><rect x="9" y="9" width="3" height="3"/></g></svg></span><h3>Regression &amp; Polish Workflow:</h3><p>Wipe Before/After, light changed pixels in magenta, then export a PR-ready Markdown report and CSS tokens.</p></div>
+  </div>
+</section>
+
+<section class="ppl cols" id="who">
+  <h2>How people use ChaosCanvas</h2>
+  <div class="pcols">
+    <div class="pp"><svg class="av" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="avg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8582A"/><stop offset=".55" stop-color="#5c260e"/><stop offset="1" stop-color="#150a06"/></linearGradient><radialGradient id="avh" cx=".4" cy=".35"><stop offset="0" stop-color="#3b2219"/><stop offset="1" stop-color="#0c0807"/></radialGradient></defs><rect width="120" height="120" fill="url(#avg)"/><path d="M18 120c3-28 20-40 42-40s39 12 42 40z" fill="#0c0705"/><ellipse cx="60" cy="52" rx="20" ry="24" fill="url(#avh)"/><rect x="82" y="16" width="24" height="16" fill="none" stroke="#FFE9DD" stroke-width="2"/></svg><b>Frontend developers</b><em>Before every push</em><p>Verify contrast math, inspect 1px borders with the loupe, catch missing alt text and aria-labels, then diff the fix pixel-for-pixel.</p></div>
+    <div class="pp"><svg class="av" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="url(#avg)"/><path d="M18 120c3-28 20-40 42-40s39 12 42 40z" fill="#0c0705"/><ellipse cx="60" cy="52" rx="20" ry="24" fill="url(#avh)"/><path d="M38 50c0-20 12-28 22-28s24 8 22 30c-4-10-10-14-22-14s-18 4-22 12z" fill="#1d1c1b"/><circle cx="94" cy="24" r="10" fill="none" stroke="#FFE9DD" stroke-width="2"/></svg><b>UI/UX designers</b><em>In design critique</em><p>Squint-test the hierarchy, check 60-30-10 balance, validate the palette under protanopia and tritanopia, then export tokens.</p></div>
+    <div class="pp"><svg class="av" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="url(#avg)"/><path d="M18 120c3-28 20-40 42-40s39 12 42 40z" fill="#0c0705"/><ellipse cx="60" cy="54" rx="19" ry="23" fill="url(#avh)"/><path d="M41 46c2-14 10-20 19-20s18 6 19 20c-6-6-12-8-19-8s-13 2-19 8z" fill="#141313"/><path d="M84 32l10-18 10 18z" fill="none" stroke="#FFE9DD" stroke-width="2"/></svg><b>Students &amp; hackathons</b><em>Ten minutes before the demo</em><p>One-click demo mode, no paid tools, no API keys. Pin issues by persona and paste the Markdown report straight into the PR.</p></div>
+  </div>
+</section>
+
+<section class="scrolly out" id="outro" style="height:300vh">
+  <div class="pin cols" id="outPin">
+    <svg class="rings" aria-hidden="true"><circle id="obc" fill="none" stroke="#B4532A" stroke-width="1.3"/></svg>
+    <div id="outMR" aria-hidden="true"></div>
+    <h2 class="oword" id="oword" aria-label="ChaosCanvas"></h2>
+    <div class="hz" style="top:31svh"></div><div class="hz" style="top:47svh"></div><div class="hz" style="top:83svh"></div>
+    <div class="vt" style="top:47svh;height:36svh"></div>
+    <p class="otx" style="top:36svh">We analyze real pixels — contrast, colour, clutter, and reach.</p>
+    <div class="hl2" style="top:66svh" id="hl2"><span class="ln" id="lnL"></span><span class="ln" id="lnR"></span><span class="blk" style="left:2vw"></span><span class="blk" style="right:2vw"></span><span class="tab" id="tL"></span><span class="tab" id="tR"></span></div>
+    <div class="olens" style="top:66svh"><canvas id="oW" width="340" height="340" aria-hidden="true"></canvas><canvas id="oH" width="340" height="340" aria-hidden="true" style="opacity:0"></canvas></div>
+    <div class="octa" id="octa"><a href="#studio">Open the studio</a><a href="#studio" id="octaDemo">Run demo audit</a></div>
+  </div>
+</section>
+</div>
+
+<div id="vStudio" hidden>
+<section class="band st" id="studio">
+  <div class="in">
+    <div class="sthead">
+      <div><h2>The studio</h2><p>Drop, paste or upload a screenshot — or work on the demo dashboard below, which ships with real contrast, colour-blind and clutter problems to find.</p></div>
+      <div class="row" style="margin:0"><label class="btn pri" for="fileA">Upload screenshot</label><input type="file" id="fileA" accept="image/*" hidden><button class="btn" id="demoBtn">Load demo</button></div>
+    </div>
+    <div class="app">
+      <div class="lhs">
+        <div class="tools">
+          <div class="seg" role="group" aria-label="Canvas tool"><button data-tool="pick" aria-pressed="true">Eyedropper</button><button data-tool="pin" aria-pressed="false">Drop pin</button></div>
+          <div class="seg" role="group" aria-label="Viewport"><button data-vp="desktop" aria-pressed="true">Desktop</button><button data-vp="tablet" aria-pressed="false">Tablet</button><button data-vp="mobile" aria-pressed="false">Mobile</button></div>
+          <button class="btn sm" id="flipBtn" aria-label="Flip orientation">⟲ Flip</button>
+          <span class="sp"></span>
+          <button class="btn sm" id="cmdBtn">Commands <span class="kbd">⌘K</span></button>
+        </div>
+        <div class="stage" id="stage">
+          <div class="frame" id="frame"><span class="vpb" id="vpb">1440 × 900</span><div class="scr"><div class="cw"><canvas id="cv"></canvas><canvas id="ov"></canvas></div></div></div>
+          <canvas id="loupe" width="150" height="150"></canvas><span id="loupeHex"></span>
+          <span class="hint" id="hint">Click text, then its background</span>
+        </div>
+      </div>
+      <div class="rhs">
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="pnw">
+          <div class="pn" data-p="inspect">
+            <h4>Contrast pair <span class="mono" id="pickNext">next: text</span></h4>
+            <div class="pairs"><button class="sw" id="swFg" aria-pressed="true"><i id="fgI"></i><span><small>Text</small><b id="fgH">—</b></span></button><button class="sw" id="swBg" aria-pressed="false"><i id="bgI"></i><span><small>Background</small><b id="bgH">—</b></span></button></div>
+            <div class="ratio"><b id="ratio">—</b><span>:1 contrast</span><span class="sp"></span><button class="btn sm" id="swapBtn">Swap</button></div>
+            <div class="prev" id="prev"><div class="a">Aa Heading 24px</div><div class="b">Body copy at 16px sits on this background.</div></div>
+            <div class="badges" id="badges"></div>
+            <div class="fix" id="fix"></div>
+            <div class="row"><button class="btn sm" id="logBtn">Add check to report</button><span class="note" id="logN" style="margin:0;align-self:center"></span></div>
+            <h4>Loupe <span class="mono" id="zoomV">6×</span></h4>
+            <div class="opt"><span>Magnifier on hover<small>Pixel-exact, smoothing off</small></span><input type="checkbox" class="sw2" id="loupeOn" checked></div>
+            <input type="range" id="zoom" min="4" max="8" step="1" value="6" aria-label="Loupe zoom">
+            <h4>Dominant palette <span class="mono">click to use</span></h4>
+            <div class="pal" id="pal"></div>
+            <h4>Contrast matrix <span class="mono">row text on column bg</span></h4>
+            <div style="overflow-x:auto"><table class="mx" id="mx"></table></div>
+            <h4>60-30-10 balance <span class="sc" id="balS"></span></h4>
+            <div class="bal" id="bal"></div>
+            <div class="tgt"><div style="width:60%"></div><div style="width:30%"></div><div style="width:10%"></div></div>
+            <p class="note" id="balN"></p>
+          </div>
+          <div class="pn" data-p="vision">
+            <h4>Vision &amp; environment</h4>
+            <div class="radios" id="visR"></div>
+            <h4>Squint test <span class="mono" id="sqV">off</span></h4>
+            <input type="range" id="squint" min="0" max="16" step="1" value="0" aria-label="Squint blur">
+            <p class="note">4–16px blur with a contrast boost. Your primary CTA and headline should still stand out.</p>
+            <div class="opt" style="margin-top:8px"><span>Grayscale value-check<small>Strip hue, test tonal separation</small></span><input type="checkbox" class="sw2" id="grayOn"></div>
+          </div>
+          <div class="pn" data-p="layout">
+            <h4>Alignment grid</h4>
+            <div class="radios" id="gridR"></div>
+            <h4>Overlays</h4>
+            <div class="opt"><span>Thumb-zone reach<small>Green easy · yellow stretch · red hard</small></span><input type="checkbox" class="sw2" id="thumbOn"></div>
+            <div class="opt"><span>Rule of thirds</span><input type="checkbox" class="sw2" id="thirdsOn"></div>
+            <div class="opt"><span>Golden ratio spiral<small>1 : 1.618</small></span><input type="checkbox" class="sw2" id="goldOn"></div>
+            <div class="opt"><span>Clutter heatmap<small>Sobel edge density, 16px blocks</small></span><input type="checkbox" class="sw2" id="heatOn"></div>
+            <p class="note" id="heatN"></p>
+          </div>
+          <div class="pn" data-p="diff">
+            <h4>Before / After</h4>
+            <p class="note" style="margin-top:0">The current screenshot is Before. Add an After image of the same screen.</p>
+            <div class="row"><label class="btn sm pri" for="fileB">Upload After</label><input type="file" id="fileB" accept="image/*" hidden><button class="btn sm" id="demoAfter">Use demo fix</button></div>
+            <h4>Mode</h4>
+            <div class="radios" id="diffR"></div>
+            <h4>Change threshold <span class="mono" id="thV">32</span></h4>
+            <input type="range" id="thr" min="4" max="120" value="32" aria-label="Diff threshold">
+            <p class="note" id="diffN">No After image yet.</p>
+          </div>
+          <div class="pn" data-p="pins">
+            <h4>New pin</h4>
+            <p class="note" style="margin-top:0">Choose Drop pin, then click the screenshot.</p>
+            <div class="pairs" style="margin-top:8px"><select id="persona" aria-label="Persona"><option>Visual</option><option>Motor</option><option>Cognitive</option><option>Keyboard-only</option></select><select id="sev" aria-label="Severity"><option value="high">High</option><option value="med" selected>Medium</option><option value="low">Low</option></select></div>
+            <input type="text" id="pnote" placeholder="What breaks for this persona?" style="margin-top:8px" aria-label="Pin note">
+            <h4>Pins <span class="mono" id="pinC"></span></h4>
+            <div id="pinL"></div>
+          </div>
+          <div class="pn" data-p="code">
+            <h4>Paste HTML snippet</h4>
+            <textarea id="code" spellcheck="false" aria-label="HTML snippet"></textarea>
+            <div class="row"><button class="btn sm pri" id="runCode">Run audit</button><span class="note" id="codeS" style="margin:0;align-self:center"></span></div>
+            <div id="codeL"></div>
+          </div>
+          <div class="pn" data-p="export">
+            <h4>Design tokens <span class="seg" role="group"><button data-tk="css" aria-pressed="true">CSS</button><button data-tk="tw" aria-pressed="false">Tailwind</button></span></h4>
+            <pre class="out" id="tok"></pre>
+            <div class="row"><button class="btn sm" id="cpTok">Copy tokens</button></div>
+            <h4>Audit report</h4>
+            <pre class="out" id="rep"></pre>
+            <div class="row"><button class="btn sm pri" id="cpRep">Copy Markdown</button><button class="btn sm" id="dlRep">Download .md</button><button class="btn sm" id="prRep">Print / PDF</button></div>
+            <p class="note">Print / PDF prints the report only — choose “Save as PDF” in the print dialog.</p>
+            <h4>Shareable snapshot</h4>
+            <div class="row" style="margin-top:0"><button class="btn sm" id="shareBtn">Copy snapshot link</button></div>
+            <p class="note">Pins, contrast checks and filters are encoded into the URL hash — no database.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Demo dashboard “Ledgerly” is sample content drawn in the browser.</p>
+  </div>
+</section>
+</div>
+
+<footer class="foot">
+  <div class="in">
+    <div>ChaosCanvas-2 — deterministic client-side UI/UX stress, polish &amp; accessibility testing studio.<br>Built by S Krithika · B.E. CSE, RVCE Bengaluru</div>
+    <div>Live: <a href="https://chaoscanvas-2.vercel.app/">chaoscanvas-2.vercel.app</a><br>Code: <a href="https://github.com/Krithika-Selvam13/ChaosCanvas-2">github.com/Krithika-Selvam13/ChaosCanvas-2</a></div>
+  </div>
+</footer>
+
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command palette"><div class="cbox"><input id="cq" placeholder="Type a command — grid, protanopia, loupe, report…" aria-label="Search commands" autocomplete="off"><div class="cl" id="cl" role="listbox"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<pre id="printArea"></pre>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="f-prot" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+<filter id="f-deut" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+<filter id="f-trit" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+<filter id="f-achr" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"/></filter>
+</defs></svg>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
